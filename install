@@ -1,31 +1,20 @@
-# Tool Name :- IP-Tracer
-# Author :- Mraprguild 
-# Date :- 21/04/2020
-
-if [ -e  /usr/lib/sudo ];then
-  if [ ! -e /usr/bin/php ];then
-     sudo apt-get update
-     sudo apt-get upgrade -y
-     sudo apt-get install php -y
-     sudo apt-get install php5 -y
-   fi
-else
-  if [ -d /usr/bin ];then
-    if [ ! -e /usr/bin/php ];then
-     apt-get update
-     apt -get upgrade -y
-     apt-get install php -y
-     apt-get install php5 -y
-    fi
-  fi
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if ! command -v php >/dev/null 2>&1; then
+  echo 'PHP is required. Termux: pkg install php ; Debian/Ubuntu: sudo apt install php-cli php-curl' >&2
+  exit 1
 fi
-if [ ! -d /usr/bin ];then
-  if [ ! -e /data/data/com.termux/files/usr/bin/php ];then
-    pkg update
-    pkg upgrade -y
-    pkg install php -y
-    pkg install php5 -y
-  fi
+if ! php -r 'exit(extension_loaded("curl") ? 0 : 1);'; then
+  echo 'PHP cURL extension is required. Install php-curl on Debian/Ubuntu.' >&2
+  exit 1
 fi
-php .setup.php
-exit
+PREFIX=${PREFIX:-/usr/local}
+BIN="$PREFIX/bin"
+DATA="$PREFIX/share/mraprguild-ip-tracker"
+mkdir -p "$BIN" "$DATA"
+cp "$ROOT/tracker.php" "$ROOT/update.sh" "$DATA/"
+cp "$ROOT/ip-tracer" "$ROOT/trace" "$BIN/"
+chmod 755 "$BIN/ip-tracer" "$BIN/trace" "$DATA/update.sh"
+echo "Installed MRAPRGUILD IP Tracker v2.0.0 at $PREFIX"
+echo 'Try: ip-tracer --help'
