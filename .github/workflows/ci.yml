@@ -1,18 +1,26 @@
-name: PHP CLI tests
+name: Test and publish v3
 on:
   push:
-  pull_request:
+    branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install -y php-cli php-curl
-      - name: Lint and test
-        run: |
+      - run: sudo apt-get update && sudo apt-get install -y php-cli php-curl
+      - run: |
           php -l tracker.php
           php tests/test.php
-          sh -n install ip-tracer trace update.sh
+          for f in install ip-tracer trace update.sh; do sh -n "$f"; done
+          printf '0\n' | php tracker.php start
           php tracker.php --version
+      - name: Publish public release after tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(php tracker.php --version)" = "3.0.0" ]; then
+            gh release view v3.0.0 >/dev/null 2>&1 || gh release create v3.0.0 --target "$GITHUB_SHA" --title "MRAPRGUILD IP Tracker Pro v3.0.0" --notes "Advanced terminal menu, ten themes, Tamil/English menu, DNS, HTTPS fallback, local reports and diagnostics."
+          fi

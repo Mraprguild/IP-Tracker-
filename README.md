@@ -1,4 +1,4 @@
-# MRAPRGUILD IP Tracker Pro v2.0.0
+# MRAPRGUILD IP Tracker Pro v3.0.0
 
 A redesigned PHP terminal utility for approximate geolocation of **public IP addresses**. Supports Termux, Debian and Ubuntu, IPv4 and IPv6, a colorful interactive menu, JSON export, validation, and HTTPS lookups.
 
@@ -43,22 +43,9 @@ ip-tracer --help
 | `ip-tracer --version` | Show version |
 | `ip-tracer update` | Fetch updated source and reinstall |
 
-### UI preview
+### Advanced menu
 
-```text
-  ╔══════════════════════════════════════════════════╗
-  ║  ◆ MRAPRGUILD  /  IP TRACKER PRO              ║
-  ║  ◈ Network Intelligence Terminal        v2.0.0 ║
-  ╚══════════════════════════════════════════════════╝
-
-  [1]  Track IP address
-  [2]  Detect my public IP
-  [3]  Help & commands
-  [4]  About
-  [0]  Exit
-
-  MRAPRGUILD >
-```
+11 options: IP, own IP, DNS, HTTPS diagnostics, ASN/ISP, export, API status, ten themes, release check, system info, English/Tamil menu language. Reports are local and opt-in. Fallback provider: ipapi.co. DNS command: `ip-tracer dns example.com`. Provider quotas apply. Diagnostics measure HTTPS lookup latency, not ICMP ping.
 
 ## Testing
 
@@ -70,7 +57,7 @@ sh -n install ip-tracer trace update.sh
 
 ## Implementation
 
-The new CLI calls `https://ipwho.is/` using PHP cURL with TLS certificate verification, connection and response timeouts, and parses JSON safely. No insecure PHP `unserialize()` of remote responses. Provider availability, pricing, quotas and commercial permissions are governed by its current terms. HTTPS access is required. Older scripts remain in `modules/` for historical reference; the new installer and commands use `tracker.php`.
+The new CLI primarily calls `https://ipwho.is/` using PHP cURL with TLS certificate verification, connection and response timeouts, and parses JSON safely. No insecure PHP `unserialize()` of remote responses. Provider availability, pricing, quotas and commercial permissions are governed by its current terms. HTTPS access is required. Older scripts remain in `modules/` for historical reference; the new installer and commands use `tracker.php`.
 
 ## Upgrade from old installations
 

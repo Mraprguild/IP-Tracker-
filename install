@@ -16,5 +16,5 @@ mkdir -p "$BIN" "$DATA"
 cp "$ROOT/tracker.php" "$ROOT/update.sh" "$DATA/"
 cp "$ROOT/ip-tracer" "$ROOT/trace" "$BIN/"
 chmod 755 "$BIN/ip-tracer" "$BIN/trace" "$DATA/update.sh"
-echo "Installed MRAPRGUILD IP Tracker v2.0.0 at $PREFIX"
+echo "Installed MRAPRGUILD IP Tracker v3.0.0 at $PREFIX"
 echo 'Try: ip-tracer --help'
